@@ -147,7 +147,7 @@ export default function OwnerOrderDetailPage() {
               <button
                 onClick={() => act("COMPLETED")}
                 disabled={isPending}
-                className="rounded-lg bg-success px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
+                className="rounded-lg bg-success px-4 py-2 text-sm font-medium text-on-accent hover:opacity-90 disabled:opacity-50"
               >
                 Mark as received
               </button>

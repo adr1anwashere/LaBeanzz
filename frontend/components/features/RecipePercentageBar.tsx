@@ -2,13 +2,13 @@
 
 import type { RecipeItem } from "@/lib/api/ai";
 
-// 12 distinct colours that work on both light and dark surfaces
+// Theme colours, distinct from each other on the dark surface
 const SLICE_COLORS = [
-  "#c47f27", // brand-500
-  "#2d7a4f", // success
-  "#1d6fa4", // info
-  "#b45309", // warning
-  "#7c3aed", // purple
+  "var(--color-brand-500)",
+  "var(--color-info)",
+  "var(--color-brand-300)",
+  "var(--color-success)",
+  "var(--color-warning)",
 ] as const;
 
 interface Props {

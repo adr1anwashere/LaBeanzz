@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import os
 import json
+import logging
 import uuid
 from typing import Any
 
@@ -30,6 +31,8 @@ from ..models.preset import Preset
 from ..schemas.ai import LLMBlendOutput, GenerateBlendRequest
 from . import ai_service, rag_service
 from .visibility import visible_supplier_ids_for
+
+log = logging.getLogger(__name__)
 
 # JSON schema passed to the LLM for structured output
 _BLEND_SCHEMA: dict = {
@@ -264,6 +267,15 @@ def _estimate_notes(recipe: list, bean_map: dict[str, CoffeeBean]) -> dict:
     }
 
 
+def _merge_applied_feedback(server_lines: list[str], model_lines: list[str]) -> list[str]:
+    """
+    What the server enforced comes first and is always reported. The model's own lines
+    follow, minus any that restate the acidity rule the server already described.
+    """
+    extra = [line for line in model_lines if not (server_lines and "acidit" in line.lower())]
+    return (server_lines + extra)[:5]
+
+
 def generate_blend(
     request: GenerateBlendRequest,
     owner_id: uuid.UUID,
@@ -316,9 +328,32 @@ def generate_blend(
                 max_price_per_kg=request.max_price_per_kg,
             )
 
+    # 2b. Enforce the per-bean acidity cap from feedback on the server, so the model
+    # cannot ignore it: beans above the cap are never offered. If fewer than two beans
+    # survive, fall back to stating the constraint in the prompt only.
+    applied_by_server: list[str] = []
+    acidity_max = (taste_adjustments.get(request.style) or {}).get("acidity_max")
+    if acidity_max is not None:
+        capped = [b for b in candidates if float(b.acidity) <= float(acidity_max)]
+        if len(capped) >= 2:
+            candidates = capped
+            candidate_ids = {str(b.id): b for b in candidates}
+            applied_by_server.append(
+                f"Used only beans with acidity of {float(acidity_max):g} or less, because your "
+                f"earlier {request.style} feedback rated the acidity too high."
+            )
+        else:
+            log.info("Acidity cap %s leaves %d beans; enforcing via prompt only", acidity_max, len(capped))
+
     # 3. RAG retrieval
     query_for_rag = f"{request.prompt} style:{request.style}"
-    context_chunks = rag_service.retrieve(query_for_rag, owner_id, top_k=8)
+    try:
+        context_chunks = rag_service.retrieve(query_for_rag, owner_id, top_k=8)
+    except ValueError:
+        # Embeddings unavailable. Generate without knowledge context rather than fail
+        # (taste constraints still apply); the provider's error text never reaches the user.
+        log.warning("Retrieval failed for owner %s; generating without context", owner_id, exc_info=True)
+        context_chunks = []
     chunk_ids = [c.id for c in context_chunks]
 
     # 4–6. First attempt
@@ -401,7 +436,7 @@ def generate_blend(
                 "estimated": estimated,
             },
             "reasoning": validated.reasoning,
-            "applied_feedback": validated.applied_feedback,
+            "applied_feedback": _merge_applied_feedback(applied_by_server, validated.applied_feedback),
         }
 
     # 8. Log to ai_generations

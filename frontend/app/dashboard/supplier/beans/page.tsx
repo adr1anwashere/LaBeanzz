@@ -56,7 +56,7 @@ export default function SupplierBeansPage() {
         </div>
         <Link
           href="/dashboard/supplier/beans/new"
-          className="rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+          className="rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-on-accent hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
         >
           + Add bean
         </Link>

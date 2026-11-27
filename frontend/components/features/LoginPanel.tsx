@@ -67,7 +67,7 @@ export function LoginPanel({ guestEnabled, errorCode, callbackUrl }: LoginPanelP
     <div className="flex min-h-screen flex-col items-center justify-center bg-surface-2 px-4 py-8">
       <div className="w-full max-w-sm rounded-xl border border-border bg-surface p-6 shadow-sm sm:p-8">
         <div className="mb-8 text-center">
-          <span className="text-2xl font-semibold tracking-tight text-brand-700">LaBeans</span>
+          <span className="text-2xl font-semibold font-display tracking-tight text-brand-700">LaBeans</span>
           <p className="mt-1 text-sm text-text-3">{LOGIN_COPY.tagline}</p>
         </div>
 

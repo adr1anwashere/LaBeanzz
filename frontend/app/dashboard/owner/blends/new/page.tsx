@@ -235,7 +235,7 @@ export default function NewBlendPage() {
         <button
           type="submit"
           disabled={!prompt.trim() || isPending}
-          className="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+          className="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
         >
           {isPending ? "Generating…" : "Generate blend"}
         </button>
@@ -309,7 +309,7 @@ export default function NewBlendPage() {
             </p>
             <Link
               href={`/dashboard/owner/blends/save?generation_id=${generationId}`}
-              className="rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-600"
+              className="rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-brand-600"
             >
               Save blend →
             </Link>

@@ -39,8 +39,8 @@ export default async function OwnerSuppliersPage() {
               <p className="font-semibold text-text group-hover:text-brand-600">
                 {s.business_name}
               </p>
-              {s.location && (
-                <p className="text-sm text-text-3">{s.location}</p>
+              {(s.location || s.country) && (
+                <p className="text-sm text-text-3">{s.location ?? s.country}</p>
               )}
               {s.description && (
                 <p className="mt-1 line-clamp-2 text-sm text-text-2">

@@ -1,0 +1,14 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets: only the .example files belong in git
+.env
+.env.*
+!.env.example
+
+# OS / editors
+.DS_Store

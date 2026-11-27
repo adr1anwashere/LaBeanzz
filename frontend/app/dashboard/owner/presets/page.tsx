@@ -128,7 +128,7 @@ export default function PresetsPage() {
         </div>
         <button
           onClick={() => setShowForm((v) => !v)}
-          className="rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white hover:bg-brand-600"
+          className="rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-on-accent hover:bg-brand-600"
         >
           {showForm ? "Cancel" : "+ New preset"}
         </button>
@@ -196,7 +196,7 @@ export default function PresetsPage() {
             <button
               onClick={handleCreate}
               disabled={isPending}
-              className="rounded-lg bg-brand-500 px-5 py-2 text-sm font-medium text-white hover:bg-brand-600 disabled:opacity-50"
+              className="rounded-lg bg-brand-500 px-5 py-2 text-sm font-medium text-on-accent hover:bg-brand-600 disabled:opacity-50"
             >
               {isPending ? "Saving…" : "Create preset"}
             </button>

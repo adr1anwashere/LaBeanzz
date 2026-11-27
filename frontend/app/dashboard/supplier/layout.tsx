@@ -31,7 +31,7 @@ export default async function SupplierLayout({
       {/* Sidebar */}
       <aside className="hidden w-56 shrink-0 flex-col border-r border-border bg-surface lg:flex">
         <div className="flex h-14 items-center px-5">
-          <span className="text-base font-semibold tracking-tight text-brand-700">
+          <span className="text-base font-semibold font-display tracking-tight text-brand-700">
             LaBeans
           </span>
         </div>
@@ -64,7 +64,7 @@ export default async function SupplierLayout({
       <div className="flex flex-1 flex-col">
         {session.user?.isGuest && <GuestBanner purgeHours={session.guestPurgeHours} />}
         <header className="flex h-14 items-center justify-between border-b border-border bg-surface px-4 lg:hidden">
-          <span className="text-base font-semibold tracking-tight text-brand-700">
+          <span className="text-base font-semibold font-display tracking-tight text-brand-700">
             LaBeans
           </span>
         </header>

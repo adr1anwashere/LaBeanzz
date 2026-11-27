@@ -1,33 +1,61 @@
 @import "tailwindcss";
 
-/* ─── LaBeans design tokens ─────────────────────────────────────────────── */
+/* ─── Marrow design tokens (blueprint section H) ────────────────────────────
+   These ten values come from the blueprint and are the source of truth.
+   Everything below maps the app's Tailwind colour names onto them. */
 :root {
-  /* Brand */
-  --color-brand-50:  #fdf8f0;
-  --color-brand-100: #f9edda;
-  --color-brand-200: #f2d9b0;
-  --color-brand-300: #e8bf7e;
-  --color-brand-400: #dca04a;
-  --color-brand-500: #c47f27;   /* primary */
-  --color-brand-600: #a56520;
-  --color-brand-700: #854e1a;
-  --color-brand-800: #643a14;
-  --color-brand-900: #42250d;
+  --bg:        #14100E;
+  --surface:   #1E1815;
+  --border:    #2E2621;
+  --text:      #F2E9E1;
+  --muted:     #A39488;
+  --dim:       #3A312B;
+  --candle:    #F5C84C;
+  --accent:    #E8833A;
+  --accent-2:  #C9A27E;
+  --on-accent: #14100E;
+
+  /* Shades the blueprint does not define. Each text/background pair was
+     checked for WCAG AA contrast (4.5:1) against --surface and --bg. */
+  --text-2:        #CDBFB2;  /* secondary text, 9.8:1 on surface */
+  --accent-hover:  #F0975A;  /* buttons get lighter on hover in a dark theme */
+  --accent-text:   #F2A469;  /* accent used as text: links, wordmark, 8.6:1 */
+  --accent-strong: #F7C29A;  /* text on accent tints, 10:1 */
+  --accent-tint:   #2C1E15;  /* selected cards, highlighted rows */
+  --accent-tint-2: #3A2618;
+  --accent-soft:   #6B4226;
+  --success:       #7BC79A;
+  --danger:        #F0897C;
+  --info:          #86BDE6;
+
+  /* Brand scale used by components: low numbers are backgrounds, high numbers
+     are text, as in the light palette it replaces. */
+  --color-brand-50:  var(--accent-tint);
+  --color-brand-100: var(--accent-tint-2);
+  --color-brand-200: var(--accent-soft);
+  --color-brand-300: var(--accent-2);
+  --color-brand-400: var(--accent-hover);
+  --color-brand-500: var(--accent);
+  --color-brand-600: var(--accent-hover);
+  --color-brand-700: var(--accent-text);
+  --color-brand-800: var(--accent-strong);
+  --color-brand-900: #FBE0CB;
 
   /* Neutrals */
-  --color-surface:   #ffffff;
-  --color-surface-2: #f7f4f0;
-  --color-surface-3: #ede8e1;
-  --color-border:    #d8d0c5;
-  --color-text:      #1a1410;
-  --color-text-2:    #5a5248;
-  --color-text-3:    #9c9087;
+  --color-surface:   var(--surface);  /* cards */
+  --color-surface-2: var(--bg);       /* page background, subtle fills */
+  --color-surface-3: var(--dim);      /* tracks, empty states */
+  --color-border:    var(--border);
+  --color-text:      var(--text);
+  --color-text-2:    var(--text-2);
+  --color-text-3:    var(--muted);
+  --color-on-accent: var(--on-accent);
 
   /* Semantic */
-  --color-success:   #2d7a4f;
-  --color-warning:   #b45309;
-  --color-danger:    #c0392b;
-  --color-info:      #1d6fa4;
+  --color-success: var(--success);
+  --color-warning: var(--candle);
+  --color-danger:  var(--danger);
+  --color-info:    var(--info);
 
   /* Layout */
   --radius-sm:  4px;
@@ -36,18 +64,16 @@
   --radius-xl:  16px;
   --radius-full: 9999px;
 
-  /* Typography */
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  color-scheme: dark;  /* native inputs, date pickers and scrollbars render dark */
 }
 
 @theme inline {
-  --color-background: var(--color-surface);
+  --color-background: var(--color-surface-2);
   --color-foreground: var(--color-text);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  /* Expose brand scale to Tailwind utilities */
   --color-brand-50:  var(--color-brand-50);
   --color-brand-100: var(--color-brand-100);
   --color-brand-200: var(--color-brand-200);
@@ -66,11 +92,12 @@
   --color-text:      var(--color-text);
   --color-text-2:    var(--color-text-2);
   --color-text-3:    var(--color-text-3);
+  --color-on-accent: var(--color-on-accent);
 
-  --color-success:   var(--color-success);
-  --color-warning:   var(--color-warning);
-  --color-danger:    var(--color-danger);
-  --color-info:      var(--color-info);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger:  var(--color-danger);
+  --color-info:    var(--color-info);
 
   --radius-sm:   var(--radius-sm);
   --radius-md:   var(--radius-md);
@@ -92,9 +119,16 @@ html {
 
 body {
   min-height: 100%;
-  background-color: var(--color-surface);
-  color: var(--color-text);
+  background-color: var(--bg);
+  color: var(--text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fraunces for headings, Inter for everything else */
+h1,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
 }

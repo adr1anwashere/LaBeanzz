@@ -40,6 +40,9 @@ class Base:
     # "Reorder soon" shows when the first bean to run out is closer than this
     REORDER_THRESHOLD_DAYS: float = float(os.getenv("REORDER_THRESHOLD_DAYS", "10"))
     RATELIMIT_ENABLED: bool = os.getenv("RATELIMIT_ENABLED", "true").lower() != "false"
+    # Number of reverse proxies in front of gunicorn (Railway/Render: 1). With 0, request.remote_addr
+    # is the proxy's address and every client shares one rate-limit bucket.
+    TRUSTED_PROXY_HOPS: int = int(os.getenv("TRUSTED_PROXY_HOPS", "0"))
 
     # Guest login (fallback when Google sign-in is unavailable) ------------------
     # Lifetime of a guest's app JWT, and how long guest data is kept before the purge job removes it

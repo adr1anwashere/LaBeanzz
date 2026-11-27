@@ -11,14 +11,33 @@ import time
 import httpx
 from typing import Any
 
-_BASE_URL = "https://openrouter.ai/api/v1"
+_DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
 _TIMEOUT = 90  # seconds — generation can be slow
 
+# Must match the vector(n) column created in migration 0003
+EMBEDDING_DIM = 1536
 
-def _client() -> httpx.Client:
-    api_key = os.environ.get("OPENROUTER_API_KEY", "")
+
+def _chat_endpoint() -> tuple[str, str]:
+    return (
+        os.environ.get("OPENROUTER_BASE_URL") or _DEFAULT_BASE_URL,
+        os.environ.get("OPENROUTER_API_KEY", ""),
+    )
+
+
+def _embed_endpoint() -> tuple[str, str]:
+    """
+    Embeddings go to OpenRouter by default. Blueprint section F's fallback is to call
+    an embeddings API directly; set EMBED_BASE_URL and EMBED_API_KEY to do that
+    (any OpenAI-compatible /embeddings endpoint).
+    """
+    base, key = _chat_endpoint()
+    return (os.environ.get("EMBED_BASE_URL") or base, os.environ.get("EMBED_API_KEY") or key)
+
+
+def _client(base_url: str, api_key: str) -> httpx.Client:
     return httpx.Client(
-        base_url=_BASE_URL,
+        base_url=base_url,
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
@@ -29,13 +48,14 @@ def _client() -> httpx.Client:
     )
 
 
-def _post(path: str, payload: dict) -> httpx.Response:
+def _post(path: str, payload: dict, endpoint: tuple[str, str] | None = None) -> httpx.Response:
     """
     POST to the provider. Every failure mode (bad key, DNS, timeout, dropped
     connection) is raised as ValueError, so callers have one exception to handle.
     """
     try:
-        with _client() as client:
+        base_url, api_key = endpoint or _chat_endpoint()
+        with _client(base_url, api_key) as client:
             return client.post(path, json=payload)
     except httpx.HTTPError as exc:
         raise ValueError(f"Could not reach the AI provider: {type(exc).__name__}: {exc}") from exc
@@ -68,6 +88,9 @@ def complete_json(
                 "schema": schema,
             },
         },
+        # Route only to providers that enforce response_format. Without this OpenRouter
+        # may pick an endpoint that ignores the schema and returns free text.
+        "provider": {"require_parameters": True},
     }
 
     start = time.monotonic()
@@ -110,7 +133,7 @@ def embed(texts: list[str]) -> list[list[float]]:
 
     payload = {"model": embed_model, "input": texts}
 
-    resp = _post("/embeddings", payload)
+    resp = _post("/embeddings", payload, _embed_endpoint())
 
     if resp.status_code != 200:
         raise ValueError(

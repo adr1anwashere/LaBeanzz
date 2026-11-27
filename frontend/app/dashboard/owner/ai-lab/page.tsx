@@ -81,7 +81,7 @@ function Chat() {
           <div
             key={i}
             className={`max-w-[85%] whitespace-pre-wrap rounded-xl px-4 py-2.5 text-sm leading-relaxed ${
-              m.role === "user" ? "self-end bg-brand-500 text-white" : "self-start bg-surface-2 text-text"
+              m.role === "user" ? "self-end bg-brand-500 text-on-accent" : "self-start bg-surface-2 text-text"
             }`}
           >
             {m.content}
@@ -112,7 +112,7 @@ function Chat() {
         <button
           type="submit"
           disabled={!draft.trim() || isPending}
-          className="rounded-lg bg-brand-500 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-600 disabled:opacity-50"
+          className="rounded-lg bg-brand-500 px-5 py-2 text-sm font-semibold text-on-accent hover:bg-brand-600 disabled:opacity-50"
         >
           Send
         </button>
@@ -165,7 +165,7 @@ function FeedbackAnalysisView() {
       <button
         onClick={run}
         disabled={isPending}
-        className="self-start rounded-lg bg-brand-500 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-600 disabled:opacity-50"
+        className="self-start rounded-lg bg-brand-500 px-5 py-2 text-sm font-semibold text-on-accent hover:bg-brand-600 disabled:opacity-50"
       >
         {isPending ? "Analysing…" : result ? "Run again" : "Analyse my feedback"}
       </button>
@@ -262,7 +262,7 @@ export default function AILabPage() {
             key={value}
             onClick={() => setTab(value)}
             className={`rounded-full px-3 py-1 text-sm transition-colors ${
-              tab === value ? "bg-brand-500 text-white" : "border border-border text-text-2 hover:bg-surface-2"
+              tab === value ? "bg-brand-500 text-on-accent" : "border border-border text-text-2 hover:bg-surface-2"
             }`}
           >
             {label}

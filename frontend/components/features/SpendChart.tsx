@@ -38,7 +38,15 @@ export function SpendChart({ data, format, label }: SpendChartProps) {
           <Tooltip
             cursor={{ fill: "var(--color-surface-2)" }}
             formatter={(v) => [format(Number(v)), label]}
-            contentStyle={{ borderRadius: 8, border: "1px solid var(--color-border)", fontSize: 12 }}
+            contentStyle={{
+              borderRadius: 8,
+              border: "1px solid var(--color-border)",
+              background: "var(--color-surface)",
+              color: "var(--color-text)",
+              fontSize: 12,
+            }}
+            labelStyle={{ color: "var(--color-text-2)" }}
+            itemStyle={{ color: "var(--color-text)" }}
           />
           <Bar dataKey="value" fill="var(--color-brand-500)" radius={[4, 4, 0, 0]} maxBarSize={48} />
         </BarChart>

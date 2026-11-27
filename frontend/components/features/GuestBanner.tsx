@@ -66,7 +66,7 @@ export function GuestBanner({ purgeHours }: { purgeHours?: number }) {
               <button
                 type="button"
                 onClick={() => void signOut({ callbackUrl: "/login" })}
-                className="rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                className="rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-semibold text-on-accent hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
               >
                 {GUEST_BANNER.confirm}
               </button>

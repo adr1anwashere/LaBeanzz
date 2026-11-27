@@ -197,7 +197,7 @@ export function BeanForm({ initial }: BeanFormProps) {
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-600 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+          className="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-on-accent hover:bg-brand-600 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
         >
           {submitting ? "Saving…" : isEdit ? "Save changes" : "Add bean"}
         </button>

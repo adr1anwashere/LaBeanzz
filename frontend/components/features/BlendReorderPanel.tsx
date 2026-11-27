@@ -66,7 +66,7 @@ export function BlendReorderPanel({ blend }: { blend: Blend }) {
         <button
           onClick={submit}
           disabled={!valid || isPending || anyUnavailable}
-          className="rounded-lg bg-brand-500 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-lg bg-brand-500 px-5 py-2 text-sm font-semibold text-on-accent hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isPending ? "Placing order…" : "Place order"}
         </button>

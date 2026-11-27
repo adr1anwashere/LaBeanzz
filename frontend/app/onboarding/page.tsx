@@ -80,7 +80,7 @@ export default function OnboardingPage() {
     <div className="flex min-h-screen flex-col items-center justify-center bg-surface-2 px-4">
       <div className="w-full max-w-md rounded-xl border border-border bg-surface p-8 shadow-sm">
         <div className="mb-8 text-center">
-          <span className="text-2xl font-semibold tracking-tight text-brand-700">
+          <span className="text-2xl font-semibold font-display tracking-tight text-brand-700">
             LaBeans
           </span>
         </div>
@@ -197,7 +197,7 @@ export default function OnboardingPage() {
           <button
             type="submit"
             disabled={!form.role || isPending}
-            className="mt-1 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+            className="mt-1 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
           >
             {isPending ? "Setting up your account…" : "Continue"}
           </button>

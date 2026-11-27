@@ -1,23 +1,17 @@
-from flask import Blueprint, g, jsonify
-from ..models import Supplier
+from flask import Blueprint, g, jsonify, request
+from pydantic import ValidationError
+
 from ..decorators import require_auth, require_role
+from ..extensions import db
+from ..models import Supplier
+from ..responses import validation_error
+from ..schemas.suppliers import PatchSupplierProfileRequest
 from ..services.visibility import visible_supplier_ids
 
 suppliers_bp = Blueprint("suppliers", __name__)
 
-PUBLIC_FIELDS = ("id", "business_name", "description", "location", "region", "country", "story", "photo_url", "created_at")
 
-
-def _public(supplier: Supplier) -> dict:
-    """Return only the public-facing fields of a supplier."""
-    return {
-        "id": str(supplier.id),
-        "business_name": supplier.company_name,
-        "description": supplier.description,
-        "location": supplier.location,
-        "created_at": supplier.created_at.isoformat(),
-    }
-
+# Owners: public profiles ----------------------------------------------------
 
 @suppliers_bp.get("/suppliers")
 @require_auth
@@ -29,7 +23,7 @@ def list_suppliers():
         .order_by(Supplier.company_name)
         .all()
     )
-    return jsonify({"items": [_public(s) for s in suppliers]}), 200
+    return jsonify({"items": [s.to_public_dict() for s in suppliers]}), 200
 
 
 @suppliers_bp.get("/suppliers/<uuid:supplier_id>")
@@ -42,4 +36,39 @@ def get_supplier(supplier_id):
     ).first()
     if supplier is None:
         return jsonify({"error": "Not found."}), 404
-    return jsonify(_public(supplier)), 200
+    return jsonify(supplier.to_public_dict()), 200
+
+
+# Suppliers: their own profile -----------------------------------------------
+
+def _own_profile():
+    return Supplier.query.filter_by(user_id=g.current_user.id).first()
+
+
+@suppliers_bp.get("/supplier/profile")
+@require_auth
+@require_role("SUPPLIER")
+def get_own_profile():
+    supplier = _own_profile()
+    if supplier is None:
+        return jsonify({"error": "Not found."}), 404
+    return jsonify(supplier.to_dict()), 200
+
+
+@suppliers_bp.patch("/supplier/profile")
+@require_auth
+@require_role("SUPPLIER")
+def update_own_profile():
+    supplier = _own_profile()
+    if supplier is None:
+        return jsonify({"error": "Not found."}), 404
+
+    try:
+        body = PatchSupplierProfileRequest.model_validate(request.get_json(silent=True) or {})
+    except ValidationError as exc:
+        return validation_error(exc)
+
+    for field, value in body.model_dump(exclude_unset=True).items():
+        setattr(supplier, field, value)
+    db.session.commit()
+    return jsonify(supplier.to_dict()), 200

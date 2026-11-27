@@ -69,7 +69,7 @@ export default function SupplierOrdersPage() {
             key={t}
             onClick={() => setTab(t)}
             className={`rounded-full px-3 py-1 text-sm capitalize transition-colors ${
-              tab === t ? "bg-brand-500 text-white" : "border border-border text-text-2 hover:bg-surface-2"
+              tab === t ? "bg-brand-500 text-on-accent" : "border border-border text-text-2 hover:bg-surface-2"
             }`}
           >
             {t}
@@ -119,7 +119,7 @@ export default function SupplierOrdersPage() {
                       <button
                         onClick={() => advance(order, next)}
                         disabled={isPending}
-                        className="rounded-lg bg-brand-500 px-4 py-1.5 text-sm font-medium text-white hover:bg-brand-600 disabled:opacity-50"
+                        className="rounded-lg bg-brand-500 px-4 py-1.5 text-sm font-medium text-on-accent hover:bg-brand-600 disabled:opacity-50"
                       >
                         {SUPPLIER_ACTION_LABEL[next] ?? "Advance"}
                       </button>

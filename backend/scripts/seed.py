@@ -29,6 +29,13 @@ SUPPLIERS = [
             "company_name": "Nusantara Coffee Co.",
             "description": "Single-origin coffees from the volcanic highlands of Indonesia.",
             "location": "Bandung, West Java, Indonesia",
+            "region": "West Java",
+            "country": "Indonesia",
+            "story": (
+                "We started as a roastery buying cherry from three Gayo farmers and now work with "
+                "cooperatives across Sumatra, Java, Sulawesi, Flores and Bali. Every lot is cupped in "
+                "Bandung before it is listed, and we pay a fixed premium above the local cherry price."
+            ),
         },
     },
     {
@@ -39,6 +46,13 @@ SUPPLIERS = [
             "company_name": "Altura Coffee Importers",
             "description": "Specialty micro-lots sourced directly from Central and South America.",
             "location": "Bogotá, Colombia",
+            "region": "Cundinamarca",
+            "country": "Colombia",
+            "story": (
+                "Altura imports micro-lots from family farms between 1,500 and 2,100 metres in Colombia, "
+                "Peru, Guatemala, Honduras and Mexico. We visit every partner farm each harvest and publish "
+                "the price paid per lot."
+            ),
         },
     },
     {
@@ -49,6 +63,13 @@ SUPPLIERS = [
             "company_name": "Rift Valley Traders",
             "description": "Award-winning African origins — Ethiopia, Kenya, and Rwanda.",
             "location": "Addis Ababa, Ethiopia",
+            "region": "Addis Ababa",
+            "country": "Ethiopia",
+            "story": (
+                "Rift Valley Traders sources washed and natural lots from washing stations in Yirgacheffe, "
+                "Sidama and Guji, plus partner cooperatives in Kenya, Rwanda, Burundi and Tanzania. Several "
+                "of our lots have placed in Cup of Excellence competitions."
+            ),
         },
     },
 ]
@@ -258,6 +279,11 @@ def seed():
                 )
                 db.session.add(supplier)
                 db.session.flush()
+            else:
+                # Fill fields added after the first seed, without overwriting edits
+                for field, value in s_data["profile"].items():
+                    if getattr(supplier, field) in (None, ""):
+                        setattr(supplier, field, value)
 
             created_suppliers.append(supplier)
 

@@ -187,7 +187,7 @@ export function FeedbackForm({ blendId, onSubmitted }: Props) {
       <button
         type="submit"
         disabled={!allRated || isPending}
-        className="self-start rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50"
+        className="self-start rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-semibold text-on-accent hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isPending ? "Saving…" : "Submit feedback"}
       </button>

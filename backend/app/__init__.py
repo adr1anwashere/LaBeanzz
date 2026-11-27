@@ -3,6 +3,7 @@ import logging
 from flask import Flask, jsonify
 from flask.json.provider import DefaultJSONProvider
 from werkzeug.exceptions import HTTPException
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from .config import config_map
 from .extensions import db, migrate, cors, limiter
@@ -37,6 +38,10 @@ def create_app(env: str = "development") -> Flask:
     app = Flask(__name__)
     app.config.from_object(config_map[env])
     app.json.default = _json_default
+    hops = app.config["TRUSTED_PROXY_HOPS"]
+    if hops > 0:
+        # Trust exactly this many X-Forwarded-* hops; anything a client adds beyond them is ignored
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=hops, x_proto=hops, x_host=hops)
     logging.basicConfig(level=logging.INFO)
 
     # Extensions

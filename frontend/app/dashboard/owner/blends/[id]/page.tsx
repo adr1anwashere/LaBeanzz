@@ -88,7 +88,7 @@ export default async function BlendDetailPage({ params }: Props) {
         {/* Stacked bar */}
         <div className="flex h-4 overflow-hidden rounded-full mb-4" role="img" aria-label="Recipe percentage bar">
           {blend.items.map((item, idx) => {
-            const colors = ["bg-brand-500", "bg-brand-300", "bg-brand-700", "bg-brand-200", "bg-brand-800"];
+            const colors = ["bg-brand-500", "bg-info", "bg-brand-300", "bg-success", "bg-warning"];
             return (
               <div
                 key={item.id}

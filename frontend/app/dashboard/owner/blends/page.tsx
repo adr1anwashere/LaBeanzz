@@ -87,7 +87,7 @@ export default function MyBlendsPage() {
         </div>
         <Link
           href="/dashboard/owner/blends/new"
-          className="rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white hover:bg-brand-600"
+          className="rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-on-accent hover:bg-brand-600"
         >
           + New blend
         </Link>
@@ -101,7 +101,7 @@ export default function MyBlendsPage() {
             onClick={() => { setStatusFilter(f.value as BlendStatus | ""); setPage(1); }}
             className={`rounded-full px-3 py-1 text-sm transition-colors ${
               statusFilter === f.value
-                ? "bg-brand-500 text-white"
+                ? "bg-brand-500 text-on-accent"
                 : "border border-border text-text-2 hover:bg-surface-2"
             }`}
           >
